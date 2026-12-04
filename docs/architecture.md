@@ -7,14 +7,19 @@ flowchart LR
     A[Transit GTFS] --> E[Python ingestion]
     B[NOAA weather] --> E
     C[Census ACS and boundaries] --> E
-    D[Cooling and shade resources] --> E
+    D[Cooling resources] --> E
+    O[OpenStreetMap shelter tags] --> E
+    N[NAIP aerial imagery] --> E
     E --> F[Raw snapshots]
     F --> G[Validation and standardization]
     G --> H[DuckDB warehouse]
-    H --> I[Exposure model]
+    H --> S[Shade classifier and canopy index]
+    S --> I[Exposure model]
+    H --> I
     H --> J[Equity-priority model]
-    I --> K[Tableau-ready marts]
-    J --> K
+    I --> M[Fairness-constrained budget optimization and baselines]
+    J --> M
+    M --> K[Tableau-ready marts]
     K --> L[Tableau Public dashboard]
 ```
 
@@ -42,7 +47,9 @@ Dimensional tables designed for transparent analysis and Tableau performance:
 - `fact_scheduled_stop_service`
 - `fact_stop_weather_exposure`
 - `fact_stop_resource_access`
+- `fact_stop_shade_prediction`
 - `mart_stop_heat_risk`
+- `mart_allocation_result`
 
 ## Design principles
 
